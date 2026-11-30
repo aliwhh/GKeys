@@ -5,6 +5,7 @@
 !*.xcworkspace/contents.xcworkspacedata
 DerivedData/
 build/
+dist/
 *.ipa
 *.xcarchive/
 *.dSYM.zip

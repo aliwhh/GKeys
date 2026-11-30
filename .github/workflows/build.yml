@@ -9,22 +9,16 @@ on:
 jobs:
   build:
     name: Test & Build Unsigned IPA
-    runs-on: macos-latest
+    runs-on: macos-26-arm64
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Inspect macOS & Xcode environment
+      - name: Select pinned Xcode and log toolchain versions
         run: |
           sw_vers
-          echo "--- Installed Applications ---"
-          ls -la /Applications
-          NEWEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)
-          if [ -n "$NEWEST_XCODE" ]; then
-            echo "Selecting newest Xcode: $NEWEST_XCODE"
-            sudo xcode-select -s "$NEWEST_XCODE/Contents/Developer"
-          fi
+          sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
           xcode-select -p
           xcodebuild -version
           swift --version

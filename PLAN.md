@@ -17,11 +17,11 @@
 - **Capabilities & Storage:** No App Groups, iCloud, or Push capabilities are required (to stay compatible with free Apple ID provisioning). Storage will probe for a shared container if present and silently fall back to the extension sandbox.
 - **Primary Language:** `PrimaryLanguage = mul` and `IsASCIICapable = true`, `RequestsOpenAccess = true` in `GKeysKeyboard/Info.plist`.
 - **Privacy:** Zero networking code, zero analytics, zero external logging of typed text.
-- **CI Runner Pinning:** Phase 0 run #1 prints `ls /Applications`, `xcodebuild -version`, `swift --version`, and `xcrun --show-sdk-version --sdk iphoneos` and selects the newest installed Xcode. After run #1 succeeds, `build.yml` will be pinned to the exact verified macOS image and Xcode version.
-- **Reference Visuals:** `/reference` is currently empty; defaults matching standard Gboard proportions (suggestion strip ~40pt, number row, 3 letter rows, bottom row) are used until screenshots are added.
+- **CI Runner Pinning:** Verified on CI run `#1` (`46420876271`): runner image `macos-26-arm64` (`macOS 26.7.2`, build `25G332`), `Xcode 26.6` (`Build version 17F113`, `/Applications/Xcode_26.6.app`), `Apple Swift version 6.3.3`, `iPhoneOS SDK 26.5`, and `xcodegen 2.48.0`. Workflow `.github/workflows/build.yml` is now pinned to `macos-26-arm64` and `Xcode_26.6.app`.
+- **Reference Visuals:** 3 dark-mode English Gboard screenshots added to `reference/` (`160544`, `160549`, `160554`) covering rounded, capsule (with number row + clipboard chip + accent circle return), and borderless key styles. Persian, light theme, symbols, active 3-slot suggestion strip, emoji panel, and clipboard panel screenshots are still needed for Phase 1–3 visual verification; defaults matching Gboard proportions are used until added.
 
 ## Phases
-- [x] Phase 0 scaffolded locally (CI verification pending GitHub repo + `gh` CLI)
+- [x] Phase 0 complete: repo created, XcodeGen + KeyboardCore tests + unsigned IPA CI verified (`GKeys-unsigned-ipa` artifact built)
 - [ ] Phase 1: Layouts (fa/en), number row, shift/symbols, globe switching, popups, haptics/sound, strip UI, theme engine + 3 themes
 - [ ] Phase 2: Dictionaries, autocorrect engine, undo, personalization, Persian layer, unit tests & accuracy harness
 - [ ] Phase 3: Emoji panel, clipboard history, next-word prediction
