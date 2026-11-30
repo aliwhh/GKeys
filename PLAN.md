@@ -17,7 +17,7 @@
 - **Capabilities & Storage:** No App Groups, iCloud, or Push capabilities are required (to stay compatible with free Apple ID provisioning). Storage will probe for a shared container if present and silently fall back to the extension sandbox.
 - **Primary Language:** `PrimaryLanguage = mul` and `IsASCIICapable = true`, `RequestsOpenAccess = true` in `GKeysKeyboard/Info.plist`.
 - **Privacy:** Zero networking code, zero analytics, zero external logging of typed text.
-- **CI Runner Pinning:** Verified on CI run `#1` (`46420876271`): runner image `macos-26-arm64` (`macOS 26.7.2`, build `25G332`), `Xcode 26.6` (`Build version 17F113`, `/Applications/Xcode_26.6.app`), `Apple Swift version 6.3.3`, `iPhoneOS SDK 26.5`, and `xcodegen 2.48.0`. Workflow `.github/workflows/build.yml` is now pinned to `macos-26-arm64` and `Xcode_26.6.app`.
+- **CI Runner Pinning:** Verified on CI run `#1` (`46420876271`): runner image `macos-26-arm64` (`macOS 26.7.2`, build `25G332`), `Xcode 26.6` (`Build version 17F113`, `/Applications/Xcode_26.6.app`), `Apple Swift version 6.3.3`, `iPhoneOS SDK 26.5`, and `xcodegen 2.48.0`. Workflow `.github/workflows/build.yml` is pinned to `runs-on: macos-26` and `Xcode_26.6.app` (using `macos-26-arm64` as the YAML label stalled in queue for 57m).
 - **Reference Visuals:** 3 dark-mode English Gboard screenshots added to `reference/` (`160544`, `160549`, `160554`) covering rounded, capsule (with number row + clipboard chip + accent circle return), and borderless key styles. Persian, light theme, symbols, active 3-slot suggestion strip, emoji panel, and clipboard panel screenshots are still needed for Phase 1–3 visual verification; defaults matching Gboard proportions are used until added.
 
 ## Phases
