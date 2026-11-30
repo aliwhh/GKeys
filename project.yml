@@ -1,0 +1,66 @@
+name: GKeys
+options:
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "17.0"
+
+packages:
+  KeyboardCore:
+    path: KeyboardCore
+
+settings:
+  base:
+    DEVELOPMENT_LANGUAGE: en
+    SWIFT_VERSION: "5"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    GKEYS_HOST_BUNDLE_ID: dev.personal.gkeys
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: "NO"
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: "NO"
+
+targets:
+  GKeys:
+    type: application
+    platform: iOS
+    sources:
+      - path: GKeys
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(GKEYS_HOST_BUNDLE_ID)
+        GENERATE_INFOPLIST_FILE: "NO"
+        INFOPLIST_FILE: GKeys/Info.plist
+    dependencies:
+      - target: GKeysKeyboard
+        embed: true
+      - package: KeyboardCore
+
+  GKeysKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: GKeysKeyboard
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(GKEYS_HOST_BUNDLE_ID).keyboard
+        GENERATE_INFOPLIST_FILE: "NO"
+        INFOPLIST_FILE: GKeysKeyboard/Info.plist
+        APPLICATION_EXTENSION_API_ONLY: "YES"
+        SKIP_INSTALL: "YES"
+    dependencies:
+      - package: KeyboardCore
+
+schemes:
+  GKeys:
+    build:
+      targets:
+        GKeys: all
+        GKeysKeyboard: all
+    archive:
+      config: Release
